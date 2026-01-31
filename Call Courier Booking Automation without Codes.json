@@ -1,0 +1,1808 @@
+{
+  "name": "Call Courier Booking Automation w/o Codes",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## \n# Phone Book Address",
+        "height": 536,
+        "width": 1600
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        928
+      ],
+      "typeVersion": 1,
+      "id": "98ad7822-9b50-410d-b998-eac3bfa3d614",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "Call_Courier_PhoneBook",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 952986010,
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "option": "={{ $('Patient Name').item.json['Patient Name'] }}",
+            "customerName": "={{ $json.dist.customerName }}",
+            "customerPhone": "={{ $json.dist.customerPhone }}",
+            "cityName": "={{ $json.dist.cityName }}",
+            "deliveryAddress": "={{ $json.dist.deliveryAddress }}",
+            "orderDetail": "={{ $json.dist.transactionNotes }}",
+            "merchantName": "={{ $json.dist.merchantName }}",
+            "pickupAddress": "={{ $json.dist.pickupAddress }}",
+            "transactionNotes": "={{ $json.dist.transactionNotes }}",
+            "TrackingNumber": "={{ $json.dist.trackingNumber }}"
+          },
+          "matchingColumns": [
+            "option"
+          ],
+          "schema": [
+            {
+              "id": "option",
+              "displayName": "option",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "customerName",
+              "displayName": "customerName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customerPhone",
+              "displayName": "customerPhone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cityName",
+              "displayName": "cityName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "deliveryAddress",
+              "displayName": "deliveryAddress",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "orderDetail",
+              "displayName": "orderDetail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "merchantName",
+              "displayName": "merchantName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pickupAddress",
+              "displayName": "pickupAddress",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "transactionNotes",
+              "displayName": "transactionNotes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "TrackingNumber",
+              "displayName": "TrackingNumber",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1376,
+        1264
+      ],
+      "id": "a4efa546-80a3-48e6-a64c-ab9f6f9b77a0",
+      "name": "Add / Update Record",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Patient Name",
+              "placeholder": "Enter new address reference name",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "Add New Address",
+          "formDescription": "This form will add new address in Ayesha Homeo phone book.",
+          "buttonLabel": "Add Address"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        992
+      ],
+      "id": "764ffe5e-a8e5-4d1b-80b4-0318feb32c6f",
+      "name": "Add new address",
+      "webhookId": ""
+    },
+    {
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "=[\n   {\n\t\t\"fieldLabel\": \"Patient Name\",\n\t\t\"fieldType\": \"dropdown\",\n\t\t\"fieldOptions\": {\n\t\t\t\"values\": {{ $('Existing names list').item.json.data }}\n\t\t},\n\t\t\"requiredField\": true\n\t}\n]",
+        "options": {
+          "formTitle": "Patient Address Form",
+          "formDescription": "This form can be used to add new patient address or update existing address in Ayesha Homeo phone book.",
+          "buttonLabel": "Next"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        832,
+        1296
+      ],
+      "id": "cd6ec39c-d300-4c0d-a655-c2366e26b585",
+      "name": "Change Address",
+      "webhookId": ""
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "Call_Courier_PhoneBook",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        128,
+        1296
+      ],
+      "id": "48495fe9-d6ad-4cff-8ce9-834ab0f425e9",
+      "name": "Get Existing Record",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Task Options').item.json['Task to perform'] }}",
+                    "rightValue": "Add new patient address",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "48922cdf-f409-4cb3-ad2b-d1f106bdeca3"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Add new patient address"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "21017652-bd2a-4bf6-ac7e-628286dedc08",
+                    "leftValue": "={{ $('Task Options').item.json['Task to perform'] }}",
+                    "rightValue": "Change existing patient address",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Change existing patient address"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        912,
+        1024
+      ],
+      "id": "29d529ab-2703-4374-ac1f-f5825a3e1461",
+      "name": "Patient Address Check"
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "option"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        464,
+        1296
+      ],
+      "id": "d36752b6-420b-45b9-99ec-6795fbdac94a",
+      "name": "Sort"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "option",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        304,
+        1296
+      ],
+      "id": "a5a78329-b826-4879-bdae-4c8a93760e59",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        656,
+        1296
+      ],
+      "id": "26d7ec85-0e7a-4f07-9c52-8f0d988fb415",
+      "name": "Existing names list"
+    },
+    {
+      "parameters": {
+        "content": "## Store\n# Place Order",
+        "height": 380,
+        "width": 1952,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "748e0158-e3a5-46ae-aed0-eed272815e7e",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "formTitle": "Welcome !",
+        "formDescription": "This is Store Order task manager.",
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Proceed"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -1056,
+        976
+      ],
+      "id": "1ad767c1-e9c0-402a-ab5a-36186a7bab2b",
+      "name": "Welcome Screen",
+      "webhookId": ""
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Call Courier Tracking Number",
+              "fieldType": "number",
+              "placeholder": "Enter tracking number",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "Tracking Number",
+          "formDescription": "Please enter Call Courier tracking number for Store:",
+          "buttonLabel": "Next"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        96,
+        1056
+      ],
+      "id": "bb8d7f5a-83e9-4f31-999b-723b7ce58f3a",
+      "name": "Tracking Number",
+      "webhookId": ""
+    },
+    {
+      "parameters": {
+        "content": "## Store\n# Welcome",
+        "height": 740,
+        "width": 1020,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1120,
+        480
+      ],
+      "typeVersion": 1,
+      "id": "0bf6350c-2e18-499f-9d6f-16fabecab970",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "option"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        496,
+        208
+      ],
+      "id": "2b0a0775-328c-4c12-b948-9b0de5517c20",
+      "name": "Sort1"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "option",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        288,
+        208
+      ],
+      "id": "85414822-8652-4b62-85e4-032d5a3b14ba",
+      "name": "Split Out1"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "values",
+        "include": "specifiedFields",
+        "fieldsToInclude": "option",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        704,
+        48
+      ],
+      "id": "e3ab932c-9d5a-40d4-9738-49afe14592d7",
+      "name": "Existing names list1"
+    },
+    {
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "=[\n\t{\n\t\t\"fieldLabel\": \"Order Reference No\",\n\t\t\"fieldType\": \"text\",\n\t\t\"requiredField\": true\n  },\n  {\n\t\t\"fieldLabel\": \"Patient Name\",\n\t\t\"fieldType\": \"dropdown\",\n\t\t\"fieldOptions\": {\n\t\t\t\"values\": {{ $('Existing names list1').item.json.values }}\n\t\t},\n\t\t\"requiredField\": true\n\t},\n\t{\n\t\t\"fieldLabel\": \"Parcel Weigth (Kg)\",\n\t\t\"fieldType\": \"number\",\n\t\t\"requiredField\": true\n  }\n]",
+        "options": {
+          "formTitle": "Patient Address Form",
+          "formDescription": "This form can be used to add new patient address or update existing address in Ayesha Homeo phone book.",
+          "buttonLabel": "Next"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        896,
+        48
+      ],
+      "id": "662c1e87-43b3-47d6-b8db-c6e3e5522d27",
+      "name": "Place Order",
+      "webhookId": ""
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "fieldsToMatchString": "['Patient Name']",
+        "joinMode": "keepEverything",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1360,
+        1008
+      ],
+      "id": "5e641925-c077-4ec6-ba4a-b7e51b0d03ef",
+      "name": "Patient Name"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1-0xY-3M-WwTbMac6T8PUvnj8kpsSCQnJU9ScUBm_Mpk",
+          "mode": "list",
+          "cachedResultName": "Invoices",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1547120368,
+          "mode": "list",
+          "cachedResultName": "Courier Phonebook",
+          "cachedResultUrl": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        96,
+        208
+      ],
+      "id": "84c5fc07-584f-48e5-b15b-1fe35e7245f7",
+      "name": "Address to Place Order",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "advanced": true,
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "Patient Name",
+              "field2": "option"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1104,
+        192
+      ],
+      "id": "b747d4be-5157-456a-aace-cbefb1736eb6",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.postex.pk/services/integration/api/order/v2/get-unbooked-orders",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "={\n  \"startDate\": \"{{ $now.toLocal().minus(10, 'days').format('yyyy-MM-dd') }}\",\n  \"endDate\": \"{{ $now.toLocal().format('yyyy-MM-dd') }}\",\n  \"cityName\": \"\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        512,
+        464
+      ],
+      "id": "731c566c-1e41-4018-9a4a-bfef1922b5d6",
+      "name": "Get Un-Booked Orders",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.postex.pk/services/integration/api/order/v2/generate-load-sheet",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "pickupAddress"
+            },
+            {
+              "name": "trackingNumbers",
+              "value": "={{ $('Un-booked Tracking Numbers').item.json.trackingNumbers }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        752,
+        704
+      ],
+      "id": "981e755a-13c5-4a94-886c-85034e24900d",
+      "name": "Generate Load Sheet",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const unbookedOrders = items[0].json[\"dist\"];\n\nconst trackingNumbers = unbookedOrders\n  .filter(order => order.trackingNumber)\n  .map(order => order.trackingNumber);\n\nconst orderRefNumbers = unbookedOrders\n  .filter(order => order.orderRefNumber)\n  .map(order => order.orderRefNumber);\n\nreturn [\n  {\n    json: {\n      trackingNumbers,\n      orderRefNumbers\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        544,
+        704
+      ],
+      "id": "35115749-cd29-4176-b845-eb13ca2b5f5e",
+      "name": "Un-booked Tracking Numbers"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.postex.pk/services/integration/api/order/v1/get-\ninvoice?trackingNumbers={{$('Un-booked Tracking Numbers').item.json.trackingNumbers}}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1152,
+        704
+      ],
+      "id": "17ddd69e-82b6-41f5-9c56-496d3cda1d69",
+      "name": "Generate Airway Bills",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Generate Load Sheet').item.binary.data.fileName }}-{{ $('Un-booked Tracking Numbers').item.json.orderRefNumbers }} ({{ $now.format('dd-MMM-yy) HHmm') }}.pdf",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": ""
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "16kVwEVzzH6ZfNdF4pP3hKPpRUfXOBw3d",
+          "mode": "list",
+          "cachedResultName": "Load Sheet",
+          "cachedResultUrl": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        944,
+        704
+      ],
+      "id": "4f4f42af-317a-41e2-ab5a-5cf783514e0e",
+      "name": "Upload Load Sheet",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Generate Airway Bills').item.binary.data.fileName }}-{{ $('Un-booked Tracking Numbers').item.json.orderRefNumbers }} ({{ $now.format('dd-MMM-yy) HHmm') }}.pdf",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": ""
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1oR9DMDxyEDDL_kU9wrakvx3cgJcsqdlq",
+          "mode": "list",
+          "cachedResultName": "Airway Bill",
+          "cachedResultUrl": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1392,
+        704
+      ],
+      "id": "f86b5a49-9503-4e28-b26f-975c1806dc70",
+      "name": "Upload Airway Bills",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Store\n# Airway Bills & Load Sheet",
+        "height": 500,
+        "width": 1948,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        400
+      ],
+      "typeVersion": 1,
+      "id": "ed19601e-81ab-4f67-8e82-02a6088d4906",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Task to perform",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Place courier order"
+                  },
+                  {
+                    "option": "Get Airway Bills & Load Sheet"
+                  },
+                  {
+                    "option": "Add new customer address"
+                  },
+                  {
+                    "option": "Change existing customer address"
+                  },
+                  {
+                    "option": "Exit / Close" 
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "Task to Perform",
+          "formDescription": "This form is used to carryout tasks related to Store Courier Order Booking:",
+          "buttonLabel": "Proceed"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        -624,
+        736
+      ],
+      "id": "32d53b5b-e7a0-4912-af47-07c6139f58f7",
+      "name": "Select Task",
+      "webhookId": ""
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "65647a45-c8d6-4d29-9565-66d439541ec7",
+                    "leftValue": "={{ $('Select Task').item.json['Task to perform'] }}",
+                    "rightValue": "Place courier order",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Place courier order"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9b7fe442-5521-4303-a828-3902e109032a",
+                    "leftValue": "={{ $('Select Task').item.json['Task to perform'] }}",
+                    "rightValue": "Get Airway Bills & Load Sheet",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Get Airway Bills & Load Sheet"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Select Task').item.json['Task to perform'] }}",
+                    "rightValue": "Add new patient address",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": ""
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Add new customer address"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "21017652-bd2a-4bf6-ac7e-628286dedc08",
+                    "leftValue": "={{ $('Select Task').item.json['Task to perform'] }}",
+                    "rightValue": "Change existing customer address",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Change existing customer address"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "25883980-39b9-4a9c-b457-dbab8cc1556f",
+                    "leftValue": "={{ $('Select Task').item.json['Task to perform'] }}",
+                    "rightValue": "Exit / Close",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Exit"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -352,
+        544
+      ],
+      "id": "ddd07ca6-ce01-45e7-9e0d-dd7c50c29b63",
+      "name": "Task Options"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.postex.pk/services/integration/api/order/v3/create-order",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"cityName\": \"{{ $('Address to Place Order').item.json.cityName }}\",\n  \"customerName\": \"{{ $('Address to Place Order').item.json.customerName }}\",\n  \"customerPhone\": \"{{ $('Address to Place Order').item.json.customerPhone }}\",\n  \"deliveryAddress\": \"{{ $('Address to Place Order').item.json.deliveryAddress }}\",\n  \"returnAddress\":\"\",\n  \"returnRequested\":false,\n  \"invoiceDivision\": 1,\n  \"invoicePayment\": \"0.00\",\n  \"items\": 1,\n  \"orderDetail\": \"{{ $('Address to Place Order').item.json.orderDetail }}\",\n  \"orderRefNumber\": \"{{ $('Place Order').item.json['Order Reference No'] }}\",\n  \"orderType\": \"Normal\",\n  \"transactionNotes\": \"{{ $json.transactionNotes }}\",\n  \"pickupAddressCode\": \"\",\n  \"bookingWeight\": \"{{ $('Place Order').item.json['Parcel Weigth (Kg)'] }}\",\n  \"merchantId\": \n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1312,
+        48
+      ],
+      "id": "b8027b88-ee87-4539-897a-3342c5c23a98",
+      "name": "Place Order API",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Good Bye",
+        "completionMessage": "Created by Engr Adnan Aslam.\n\nThanks for using.",
+        "options": {
+          "formTitle": "Good Bye"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        960
+      ],
+      "id": "f75a27c4-2b31-49cc-a4e1-1bbca319a075",
+      "name": "Form",
+      "webhookId": ""
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f1ca55cd-fd7f-4cfe-8b62-77d8933cd3c1",
+              "leftValue": "={{ $('Get Un-Booked Orders').item.json.dist }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "array",
+                "operation": "lengthLt",
+                "rightType": "number"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        752,
+        464
+      ],
+      "id": "a0c07002-2573-4262-b604-f844c698b2e4",
+      "name": "Orders Exist"
+    },
+    {
+      "parameters": {
+        "options": {
+          "formDescription": "No unbooked orders found. Please book order first.",
+          "buttonLabel": "Proceed"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        1024,
+        496
+      ],
+      "id": "7e5383c7-b999-434f-9cd5-9157a4b4012b",
+      "name": "Form1",
+      "webhookId": ""
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Are you sure you want to get load sheet and air way bills ?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "Load sheet and airway bills confirmation",
+          "buttonLabel": "Proceed"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        48,
+        704
+      ],
+      "id": "f9650c9e-4adb-46d1-9cdc-ead0f4af38de",
+      "name": "Confirmation",
+      "webhookId": ""
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "db4778e8-e679-4161-bb0f-478802f466db",
+              "leftValue": "={{ $json['Are you sure you want to get load sheet and air way bills ?'] }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        272,
+        704
+      ],
+      "id": "81caffe1-8ace-4fbb-8952-741bd5bd6fc3",
+      "name": "Proceed with order"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.postex.pk/services/integration/api/order/v1/track-order/{{ $('Tracking Number').item.json['Call Courier Tracking Number'] }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1152,
+        1264
+      ],
+      "id": "0ebafc3d-a949-4b0d-8a09-4809aeb03c17",
+      "name": "Tracking Number Data",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://api.postex.pk/services/integration/api/order/v1/track-order/{{ $('Tracking Number').item.json['Call Courier Tracking Number'] }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        288,
+        1056
+      ],
+      "id": "3939c01d-124e-43e3-86d0-b7fba1fee58d",
+      "name": "Tracking Number Data1",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f1ca55cd-fd7f-4cfe-8b62-77d8933cd3c1",
+              "leftValue": "={{ $json.statusCode }}",
+              "rightValue": "200",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        512,
+        1008
+      ],
+      "id": "cc236c93-71f2-4a84-aa2b-73c27b964481",
+      "name": "Orders Exist1"
+    },
+    {
+      "parameters": {
+        "options": {
+          "formTitle": "Tracking number not found",
+          "formDescription": "Please enter valid tracking number.",
+          "buttonLabel": "Proceed"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        736,
+        1088
+      ],
+      "id": "42403e9f-8907-472a-ba1c-cbc570c1ca1d",
+      "name": "Form3",
+      "webhookId": ""
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json: {initialRun: true}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -832,
+        912
+      ],
+      "id": "d2724aaa-7d56-4e7b-95c9-4d9f2f8359eb",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "options": {
+          "formTitle": "Task Completed",
+          "formDescription": "Task is completed !!!",
+          "buttonLabel": "Proceed"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        688
+      ],
+      "id": "211c2f02-d385-4165-be31-5cd66a2be5cb",
+      "name": "Form4",
+      "webhookId": ""
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "31fab784-5cb2-472c-ae5f-dc92d81eabb5",
+              "leftValue": "={{ $json.statusCode }}",
+              "rightValue": "200",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1504,
+        48
+      ],
+      "id": "79d0236f-883e-4ea2-a592-25494048bfc1",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "options": {
+          "formTitle": "Error",
+          "formDescription": "Please try again.",
+          "buttonLabel": "Proceed"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        1376,
+        240
+      ],
+      "id": "aedf3e72-69b6-459f-a979-4efebf981dd2",
+      "name": "Form2",
+      "webhookId": ""
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Add new address": {
+      "main": [
+        [
+          {
+            "node": "Patient Name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Change Address": {
+      "main": [
+        [
+          {
+            "node": "Patient Name",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Get Existing Record": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add / Update Record": {
+      "main": [
+        [
+          {
+            "node": "Form4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Patient Address Check": {
+      "main": [
+        [
+          {
+            "node": "Add new address",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Existing Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort": {
+      "main": [
+        [
+          {
+            "node": "Existing names list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Sort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Existing names list": {
+      "main": [
+        [
+          {
+            "node": "Change Address",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Welcome Screen": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tracking Number": {
+      "main": [
+        [
+          {
+            "node": "Tracking Number Data1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort1": {
+      "main": [
+        [
+          {
+            "node": "Existing names list1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Split Out1": {
+      "main": [
+        [
+          {
+            "node": "Sort1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Existing names list1": {
+      "main": [
+        [
+          {
+            "node": "Place Order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Place Order": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Patient Name": {
+      "main": [
+        [
+          {
+            "node": "Tracking Number Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Address to Place Order": {
+      "main": [
+        [
+          {
+            "node": "Split Out1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Place Order API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Un-Booked Orders": {
+      "main": [
+        [
+          {
+            "node": "Orders Exist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Un-booked Tracking Numbers": {
+      "main": [
+        [
+          {
+            "node": "Generate Load Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Load Sheet": {
+      "main": [
+        [
+          {
+            "node": "Upload Load Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Load Sheet": {
+      "main": [
+        [
+          {
+            "node": "Generate Airway Bills",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Airway Bills": {
+      "main": [
+        [
+          {
+            "node": "Upload Airway Bills",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Task": {
+      "main": [
+        [
+          {
+            "node": "Task Options",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Task Options": {
+      "main": [
+        [
+          {
+            "node": "Address to Place Order",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tracking Number",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tracking Number",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Airway Bills": {
+      "main": [
+        [
+          {
+            "node": "Form4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Place Order API": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Orders Exist": {
+      "main": [
+        [
+          {
+            "node": "Form1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Un-booked Tracking Numbers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmation": {
+      "main": [
+        [
+          {
+            "node": "Proceed with order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Proceed with order": {
+      "main": [
+        [
+          {
+            "node": "Get Un-Booked Orders",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tracking Number Data": {
+      "main": [
+        [
+          {
+            "node": "Add / Update Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tracking Number Data1": {
+      "main": [
+        [
+          {
+            "node": "Orders Exist1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Orders Exist1": {
+      "main": [
+        [
+          {
+            "node": "Patient Address Check",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Form3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Select Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form4": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Form4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Form2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form1": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form3": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form2": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "a221a812-39f9-427a-8828-2f7e29a71dcd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": ""
+  },
+  "id": "",
+  "tags": [
+    {
+      "updatedAt": "2026-01-29T18:54:37.990Z",
+      "createdAt": "2026-01-29T18:54:37.990Z",
+      "id": "GJElKcNHl7UJ5Bbo",
+      "name": "Ready"
+    },
+    {
+      "updatedAt": "2026-01-31T13:13:30.071Z",
+      "createdAt": "2026-01-31T13:13:30.071Z",
+      "id": "Tl588W5wjyQSeOTL",
+      "name": "No codes"
+    }
+  ]
+}
